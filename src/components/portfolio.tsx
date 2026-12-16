@@ -151,7 +151,7 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
                   <a className="case-link" href={project.href} target="_blank" rel="noopener noreferrer">{t.work.view}<Arrow diagonal /><span className="sr-only"> — {project.name}, {t.work.newTab}</span></a>
                 </div>
                 <a className="project-image-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} — ${t.work.view} (${t.work.newTab})`}>
-                  <Image src={project.image} alt={content.alt} width={1672} height={941} sizes={index === 0 ? "(max-width: 760px) 92vw, (max-width: 1456px) 94vw, 1360px" : "(max-width: 900px) 92vw, (max-width: 1400px) 55vw, 720px"} className="project-image" />
+                  <Image src={project.image} alt={content.alt} width={1672} height={941} sizes={index === 0 ? "(max-width: 600px) calc(100vw - 36px), (max-width: 900px) calc(100vw - 48px), (max-width: 1030px) calc(100vw - 64px), 960px" : "(max-width: 900px) 92vw, (max-width: 1400px) 55vw, 720px"} className="project-image" />
                 </a>
                 <div className="project-bottom">
                   <p className="project-description">{content.description}</p>
