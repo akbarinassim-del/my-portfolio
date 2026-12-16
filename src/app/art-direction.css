@@ -11,9 +11,8 @@
 
 /* Wider image-led compositions, with bounded and comfortably spaced reading columns. */
 .hero-description, .project-description, .service-card>p,
-.process-grid p, .timeline-description, .credential-institution,
-.contact-description { line-height: 1.7; }
-.project-description, .timeline-description, .contact-description { max-width: var(--reading-width); }
+.process-grid p, .timeline-description, .credential-institution { line-height: 1.7; }
+.project-description, .timeline-description { max-width: var(--reading-width); }
 
 /* Identity is a typographic composition, with the portrait offset rather than boxed. */
 .hero { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: 20px; row-gap: 32px; padding-top: 56px; align-items: start; }
@@ -125,11 +124,10 @@
   font-weight: 650;
   letter-spacing: -.025em;
 }
-.resume-number { color: #bed2a5; font-size: var(--text-secondary); font-weight: 500; letter-spacing: 0; }
+.section-number { color: #bed2a5; font-size: var(--text-secondary); font-weight: 500; letter-spacing: 0; }
 .resume-detail summary svg { flex: 0 0 auto; align-self: center; margin-inline-start: auto; color: var(--accent); }
 .resume-detail[open] summary svg { transform: rotate(180deg); }
 .resume-content { max-inline-size: 62rem; padding-block: 4px 26px; padding-inline-start: clamp(0px, 3vw, 52px); }
-.resume-sections + #contact { margin-block-start: clamp(36px, 6vw, 72px); }
 .timeline { padding-inline-start: 12px; }
 .timeline-entry { grid-template-columns: 1fr; gap: 16px; padding: 28px 0 28px 0; padding-inline-start: 24px; }
 .timeline-entry:first-child { padding-top: 0; }
@@ -175,14 +173,33 @@
 .recommender-name { font-size: 19px; }
 
 /* An open editorial ending; contact stays legible and directly actionable. */
-#contact { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 22px 28px; margin-top: 104px; padding: 40px 0 44px; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; }
-#contact>.eyebrow { grid-column: 1 / -1; grid-row: 1; }
-.contact-section h2 { font-size: var(--section-title-size); line-height: 1.3; font-weight: 450; max-width: 600px; letter-spacing: -.035em; }
-#contact>h2 { grid-column: 1 / 6; grid-row: 2; margin-top: 0; }
-#contact>.contact-description { grid-column: 1 / 6; grid-row: 3; margin: 0; max-width: 540px; }
-#contact>.contact-details { grid-column: 7 / -1; grid-row: 2 / 4; grid-template-columns: 1fr 1fr; gap: 22px 28px; align-self: start; margin: 0; padding: 0; border: 0; }
-#contact .contact-details>div:first-child { grid-column: 1 / -1; }
-#contact .contact-details a { min-height: 44px; padding-block: 4px; }
+.contact-section { margin-block: clamp(24px, 4vw, 48px) 28px; }
+.contact-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 2.5vw, 28px);
+  margin: 0;
+  font-size: var(--section-title-size);
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(20px, 3.5vw, 48px);
+  margin-block-start: 10px;
+  font-style: normal;
+}
+.contact-details a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-inline-size: 100%;
+  font-size: var(--text-body);
+  overflow-wrap: anywhere;
+}
+.contact-details a:hover { color: var(--accent); }
 .footer { padding-block: 32px; }
 .footer-name { font-size: clamp(1.125rem, 1.5vw, 1.375rem); letter-spacing: -.025em; }
 
@@ -213,9 +230,6 @@
   #about { column-gap: 22px; }
   .about-lead { font-size: 26px; }
   .credentials-grid { gap: 24px; }
-  #contact { grid-template-columns: minmax(0,1fr); row-gap: 18px; }
-  #contact>.eyebrow, #contact>h2, #contact>.contact-description, #contact>.contact-details { grid-column: 1; grid-row: auto; }
-  #contact>.contact-details { margin-top: 12px; }
 }
 @media (max-width: 600px) {
   .shell { width: calc(100% - 36px); }
@@ -249,8 +263,7 @@
   .timeline-content h3 { font-size: 24px; }
   .resume-content { padding-inline-start: 0; }
   .credentials-grid { grid-template-columns: 1fr; gap: 30px; }
-  #contact { margin-top: 72px; padding: 30px 0 34px; }
-  #contact>.contact-details { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .contact-details { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 360px) {
   .hero-contact-links a { font-size: var(--text-secondary); }
@@ -295,7 +308,7 @@ html[lang="fa"] :is(.hero-tagline, .hero-mobile-intro strong) {
 }
 html[lang="fa"] :is(.hero-description, .hero-mobile-intro, .project-description,
   .service-card > p, .process-grid p, .timeline-description,
-  .credential-institution, .contact-description) {
+  .credential-institution) {
   font-weight: 400;
   line-height: 1.9;
   text-wrap: pretty;

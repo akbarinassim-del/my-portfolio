@@ -33,7 +33,7 @@ function ResumeDetails({ id, number, title, children }: { id: string; number: st
       <details className="resume-detail">
         <summary>
           <h2 id={titleId}>
-            <span className="resume-number" aria-hidden="true">{number}</span>
+            <span className="section-number" aria-hidden="true">{number}</span>
             <span>{title}</span>
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="m6 9 6 6 6-6" />
@@ -226,13 +226,11 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
         </div>
 
         <section id="contact" className="contact-section shell" aria-labelledby="contact-title">
-          <p className="eyebrow"><span aria-hidden="true">06</span>{t.contact.label}</p>
-          <h2 id="contact-title">{t.contact.title}</h2>
-          <p className="contact-description">{t.contact.description}</p>
+          <h2 id="contact-title"><span className="section-number" aria-hidden="true">06</span>{t.navigation.contact}</h2>
           <address className="contact-details">
-            <div><span>{t.contact.emailLabel}</span><a href={`mailto:${site.contact.email}`}><bdi dir="ltr">{site.contact.email}</bdi></a></div>
-            <div><span>{t.contact.phoneLabel}</span><a href={site.contact.phoneHref}><bdi dir="ltr">{site.contact.phone}</bdi></a></div>
-            <div><span>{t.linkedinLabel}</span><a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">{t.contact.linkedin}<Arrow diagonal /><span className="sr-only"> — {t.externalNotice}</span></a></div>
+            <a href={`mailto:${site.contact.email}`}><span className="sr-only">{t.contactMenu.email} </span><bdi dir="ltr">{site.contact.email}</bdi></a>
+            <a href={site.contact.phoneHref}><span className="sr-only">{t.contactMenu.phone} </span><bdi dir="ltr">{site.contact.phone}</bdi></a>
+            <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">{t.linkedinLabel}<Arrow diagonal /><span className="sr-only"> — {t.externalNotice}</span></a>
           </address>
         </section>
 

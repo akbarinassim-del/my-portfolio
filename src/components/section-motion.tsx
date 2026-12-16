@@ -11,7 +11,6 @@ const targets = [
   ".timeline-entry",
   ".credential-card",
   "#contact > h2",
-  "#contact > .contact-description",
   "#contact > .contact-details",
 ].join(", ");
 

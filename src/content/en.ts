@@ -120,15 +120,6 @@ export const en = {
     "lead": "Working on enterprise software taught me to understand how people do their jobs before I design an interface. I take the same approach when designing and building web products.",
     "profile": "View My XGen Profile"
   },
-  "contact": {
-    "label": "Get in touch",
-    "title": "Let's work together",
-    "description": "Get in touch to design or build a new product, or to redesign an existing one.",
-    "email": "Let's Work Together",
-    "emailLabel": "Email",
-    "phoneLabel": "Phone",
-    "linkedin": "Connect on LinkedIn"
-  },
   "top": "Back to top",
   "download": "Download CV",
   "externalNotice": "opens in a new tab",
