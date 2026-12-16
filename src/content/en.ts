@@ -1,3 +1,5 @@
+import { site } from "@/config/site";
+
 export const en = {
   "name": "Nasim Akbari",
   "skip": "Skip to content",
@@ -27,6 +29,7 @@ export const en = {
     "animatePortrait": "Play Nasim Akbari's portrait animation",
     "reversePortrait": "Play Nasim Akbari's portrait animation in reverse",
     "eyebrow": "Hello, I'm",
+    "professionalTitle": site.professionalTitle,
     "headline": "I design, redesign, and build digital products.",
     "description": "From user research and UI/UX design to a working website or web app, I take projects from idea to implementation.",
     "explore": "View My Work",

@@ -13,6 +13,7 @@ const manrope = localFont({
 const vazirmatn = localFont({
   src: "../assets/fonts/Vazirmatn.ttf",
   variable: "--font-vazirmatn",
+  weight: "100 900",
   display: "swap",
   preload: false,
 });
