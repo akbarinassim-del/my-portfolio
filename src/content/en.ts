@@ -27,17 +27,15 @@ export const en = {
     "animatePortrait": "Play Nasim Akbari's portrait animation",
     "reversePortrait": "Play Nasim Akbari's portrait animation in reverse",
     "eyebrow": "Hello, I'm",
-    "headline": "I design digital experiences",
-    "highlight": "that come to life.",
-    "description": "I design intuitive, user-centered digital products and bring ideas to life through thoughtful design and AI-powered web creation.",
+    "headline": "I design, redesign, and build digital products.",
+    "description": "From user research and UI/UX design to a working website or web app, I take projects from idea to implementation.",
     "explore": "View My Work",
     "contact": "Start a Project",
     "audience": "Design for Iranian & international clients",
     "portrait": "Portrait of Nasim Akbari",
     "caption": "A human perspective. A thoughtful digital experience.",
     "scroll": "Discover the work",
-    "disciplines": "PRODUCT DESIGN / UI·UX / AI-ASSISTED WEB",
-    "mobileIntro": "I design intuitive digital products and bring ideas to life through thoughtful design and AI-powered web creation."
+    "disciplines": "PRODUCT DESIGN / UI·UX / AI-ASSISTED WEB"
   },
   "services": {
     "label": "How I can help",

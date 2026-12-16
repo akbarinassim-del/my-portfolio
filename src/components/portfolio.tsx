@@ -73,9 +73,9 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
               <figcaption>{t.hero.caption}</figcaption>
             </figure>
             <div className="hero-story">
-              <p className="hero-tagline">{t.hero.headline} {t.hero.highlight}</p>
+              <p className="hero-tagline">{t.hero.headline}</p>
               <p className="hero-description">{t.hero.description}</p>
-              <p className="hero-mobile-intro">{t.hero.mobileIntro}</p>
+              <p className="hero-mobile-intro"><strong>{t.hero.headline}</strong> {t.hero.description}</p>
               <div className="hero-actions">
                 <a className="button button-secondary" href="#work">{t.hero.explore}<Arrow /></a>
               </div>
