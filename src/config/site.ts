@@ -23,6 +23,11 @@ export const site = {
   },
 };
 
+export const portfolioPaths = {
+  home: { en: "/", fa: "/fa" },
+  work: { en: "/work", fa: "/fa/work" },
+} as const;
+
 export const studioPlatform = {
   video: "/images/walkthrough-web.mp4",
   poster: "/images/studio-platform-poster.webp",

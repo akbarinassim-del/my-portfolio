@@ -64,8 +64,9 @@ export const en = {
   },
   "work": {
     "label": "Selected work",
-    "title": "Selected projects, real design challenges",
+    "featured": "Featured project",
     "intro": "A platform for photography studios and three collaborative design projects.",
+    "viewAll": "View all projects",
     "team": "Collaborative team project",
     "shared": "The three projects below were created with a team. We shared responsibilities across research, UX, UI, user flows, wireframing, and design systems.",
     "view": "View Case Study",
@@ -73,6 +74,7 @@ export const en = {
     "studioPlatform": {
       "title": "Platform for Photography Studios",
       "description": "Studios can manage projects and share galleries in one place. Clients can browse their galleries, select photos, and approve edits online.",
+      "posterAlt": "A photography studio gallery displaying wedding photographs",
       "roleTitle": "End-to-end product design and development",
       "roleDescription": "I designed and built the platform independently, from the user flows and interfaces for studio teams and clients to the working web app.",
       "videoLabel": "Photography studio platform walkthrough",

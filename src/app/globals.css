@@ -98,7 +98,7 @@ h3 { font-size: 22px; font-weight: 550; letter-spacing: -.5px; line-height: 1.5;
 .project-top { display: flex; justify-content: space-between; align-items: center; gap: 30px; margin-bottom: 24px; }
 .project-kind { display: flex; align-items: center; gap: 12px; color: #a7af9b; font-size: var(--text-secondary); margin-bottom: 9px; }
 .project-kind>span { color: #d2d8c8; font-variant-numeric: tabular-nums; }
-.project-top h3 { font-size: 30px; font-weight: 550; letter-spacing: -.8px; }
+.project-top h2 { font-size: 30px; font-weight: 550; letter-spacing: -.8px; }
 .project-subtitle { color: #bfc6b3; font-size: 20px; font-weight: 400; letter-spacing: -.4px; }
 .project-category { color: #aeb7a0; font-size: var(--text-secondary); line-height: 1.9; margin-top: 7px; }
 .case-link { display: inline-flex; align-items: center; gap: 17px; color: #e0e6d7; font-size: var(--text-secondary); border-bottom: 1px solid #6e7961; padding-block: 9px; transition: gap .2s, border-color .2s; flex-shrink: 0; }
@@ -186,7 +186,7 @@ html[lang="fa"] .hero-description, html[lang="fa"] .section-intro, html[lang="fa
   .button { gap: 13px; padding-inline: 14px;  font-size: var(--text-secondary); }
   .hero-contact-links { gap: 5px 15px; }
   .hero-contact-links a { font-size: var(--text-secondary); }
-  .project-top h3 { font-size: 28px; }
+  .project-top h2 { font-size: 28px; }
   .project-subtitle { font-size: 18px; }
   .project-bottom { gap: 35px; }
   .service-card { padding: var(--space-card); }
@@ -241,7 +241,7 @@ html[lang="fa"] .hero-description, html[lang="fa"] .section-intro, html[lang="fa
   .collaboration-note { font-size: 10px; }
   .projects-grid { gap: 44px; margin-top: 30px; }
   .project-top { flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
-  .project-top h3 { font-size: 27px; line-height: 1.6; }
+  .project-top h2 { font-size: 27px; line-height: 1.6; }
   .project-subtitle { display: block; font-size: 17px; letter-spacing: -.3px; }
   .project-category { font-size: var(--text-secondary); }
   .project-kind { font-size: var(--text-secondary); }
