@@ -219,7 +219,7 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
 
         <section id="contact" className="contact-section shell" aria-labelledby="contact-title">
           <h2 id="contact-title"><span className="portfolio-number" aria-hidden="true">06</span>{t.navigation.contact}</h2>
-          <ContactMenu label={t.contactMe} labels={t.contactMenu} className="button contact-trigger" />
+          <ContactMenu label={t.contactMe} labels={t.contactMenu} className="button button-secondary contact-trigger" />
         </section>
 
 

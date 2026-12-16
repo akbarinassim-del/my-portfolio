@@ -190,14 +190,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  max-inline-size: 60rem;
-  margin-block: clamp(24px, 4vw, 48px) 28px;
-  padding: clamp(16px, 2.7vw, 32px);
-  border: 1px solid #495a3e;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #20291b, #171b16 74%);
+  margin-block-end: 28px;
+  padding-block: clamp(14px, 2vw, 20px);
+  border-block-end: 1px solid var(--art-rule);
 }
-.contact-section h2 {
+.contact-section > h2 {
   display: flex;
   align-items: baseline;
   gap: clamp(12px, 2.5vw, 28px);
@@ -210,11 +207,8 @@
   gap: 8px;
   min-height: 44px;
   padding: 8px 14px;
-  border-color: transparent;
-  background: var(--accent);
-  color: #1b2810;
 }
-.contact-trigger:hover { background: #d5f6af; transform: none; }
+.contact-trigger:hover { transform: none; }
 .footer { padding-block: 32px; }
 .footer-name { font-size: clamp(1.125rem, 1.5vw, 1.375rem); letter-spacing: -.025em; }
 
@@ -318,7 +312,7 @@ html[lang="fa"] :is(.hero-description, .hero-mobile-intro, .project-description,
   line-height: 1.9;
   text-wrap: pretty;
 }
-html[lang="fa"] :is(.section-heading h2, .resume-detail h2, .contact-section h2) {
+html[lang="fa"] :is(.section-heading h2, .resume-detail h2, .contact-section > h2) {
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: normal;
