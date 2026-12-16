@@ -85,7 +85,7 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
           <div className="hero-copy">
             <div className="hero-identity">
               <p className="eyebrow hero-eyebrow">{t.hero.eyebrow}</p>
-              <h1 id="hero-title" className="hero-name">{t.name.split(" ").map((part, index) => <span key={index}>{index > 0 ? " " : ""}{part}</span>)}</h1>
+              <h1 id="hero-title" className="hero-name">{t.name}</h1>
               <h2 className="professional-title">{t.hero.professionalTitle}</h2>
             </div>
             <figure className="portrait">
