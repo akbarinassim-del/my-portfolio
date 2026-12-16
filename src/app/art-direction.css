@@ -185,30 +185,57 @@
 
 /* An open editorial ending; contact stays legible and directly actionable. */
 .contact-section {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-block-end: 28px;
-  padding-block: clamp(14px, 2vw, 20px);
-  border-block-end: 1px solid var(--art-rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: start;
+  gap: clamp(18px, 5vw, 72px);
+  padding-block: clamp(24px, 4vw, 48px);
 }
-.contact-section > h2 {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(12px, 2.5vw, 28px);
-  margin: 0;
+.contact-intro h2 {
+  margin-block: 10px 0;
   font-size: var(--section-title-size);
   line-height: 1.3;
   letter-spacing: -.035em;
 }
-.contact-trigger {
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
+.contact-description {
+  max-inline-size: 46ch;
+  margin-block-start: 10px;
+  color: var(--muted);
+  font-size: var(--text-body);
+  line-height: 1.75;
 }
-.contact-trigger:hover { transform: none; }
+.contact-links {
+  max-inline-size: 34rem;
+  margin: 0;
+  padding-inline-start: clamp(16px, 2.5vw, 32px);
+  border-inline-start: 1px solid var(--art-rule);
+  font-style: normal;
+}
+.contact-links > div {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.contact-links > div + div { border-block-start: 1px solid var(--border); }
+.contact-links > div > span { color: var(--muted); font-size: var(--text-secondary); }
+.contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  min-height: 44px;
+  max-inline-size: 100%;
+  font-size: var(--text-body);
+  overflow-wrap: anywhere;
+}
+.contact-links a:hover, .contact-links .arrow { color: var(--accent); }
+.contact-links .arrow { width: 16px; height: 16px; }
+@media (max-width: 700px) {
+  .contact-section { grid-template-columns: minmax(0, 1fr); }
+  .contact-links { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--art-rule); }
+  .contact-links > div { grid-template-columns: 4rem minmax(0, 1fr); }
+}
 .footer { padding-block: 32px; }
 .footer-name { font-size: clamp(1.125rem, 1.5vw, 1.375rem); letter-spacing: -.025em; }
 
@@ -312,7 +339,7 @@ html[lang="fa"] :is(.hero-description, .hero-mobile-intro, .project-description,
   line-height: 1.9;
   text-wrap: pretty;
 }
-html[lang="fa"] :is(.section-heading h2, .resume-detail h2, .contact-section > h2) {
+html[lang="fa"] :is(.section-heading h2, .resume-detail h2, .contact-intro h2) {
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: normal;

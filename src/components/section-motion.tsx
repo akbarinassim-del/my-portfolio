@@ -10,7 +10,7 @@ const targets = [
   ".service-card",
   ".timeline-entry",
   ".credential-card",
-  "#contact > h2",
+  ".contact-intro",
 ].join(", ");
 
 /** One-time compositor-only reveals. Content never depends on JS to become visible. */
@@ -57,7 +57,7 @@ export function SectionMotion() {
           } else if (element.matches(".service-card, .timeline-entry")) {
             from = { opacity: 0, transform: `translateX(${direction * 18}px)` };
             duration = 540;
-          } else if (element.matches("#contact > h2")) {
+          } else if (element.matches(".contact-intro")) {
             from = { opacity: 0, transform: "translateY(12px)" };
             duration = 620;
           }

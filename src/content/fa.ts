@@ -13,7 +13,10 @@ export const fa: Dictionary = {
     "contact": "ارتباط"
   },
   "talk": "گفت‌وگو کنیم",
-  "contactMe": "تماس با من",
+  "contact": {
+    "title": "بیایید همکاری کنیم",
+    "description": "برای طراحی یا ساخت یک محصول جدید، یا بازطراحی محصول فعلی، در تماس باشید."
+  },
   "linkedinLabel": "لینکدین",
   "contactMenu": {
     "title": "راه‌های ارتباطی",

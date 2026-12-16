@@ -218,8 +218,27 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
         </div>
 
         <section id="contact" className="contact-section shell" aria-labelledby="contact-title">
-          <h2 id="contact-title"><span className="portfolio-number" aria-hidden="true">06</span>{t.navigation.contact}</h2>
-          <ContactMenu label={t.contactMe} labels={t.contactMenu} className="button button-secondary contact-trigger" />
+          <div className="contact-intro">
+            <p className="eyebrow"><span className="portfolio-number" aria-hidden="true">06</span>{t.navigation.contact}</p>
+            <h2 id="contact-title">{t.contact.title}</h2>
+            <p className="contact-description">{t.contact.description}</p>
+          </div>
+          <address className="contact-links">
+            <div>
+              <span>{t.contactMenu.email}</span>
+              <a href={`mailto:${site.contact.email}`}><bdi dir="ltr">{site.contact.email}</bdi></a>
+            </div>
+            <div>
+              <span>{t.contactMenu.phone}</span>
+              <a href={site.contact.phoneHref}><bdi dir="ltr">{site.contact.phone}</bdi></a>
+            </div>
+            <div>
+              <span>{t.linkedinLabel}</span>
+              <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">
+                <span className="sr-only">{t.linkedinLabel} </span>{t.name}<Arrow diagonal /><span className="sr-only"> — {t.externalNotice}</span>
+              </a>
+            </div>
+          </address>
         </section>
 
 
