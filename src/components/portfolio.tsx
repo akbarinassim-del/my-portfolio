@@ -93,6 +93,7 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
           <SectionHeading id="work-title" number="01" label={t.work.label} title={t.work.title} intro={t.work.intro} />
           <article id="studio-platform" className="project-card project-featured project-studio" aria-labelledby="studio-platform-title">
             <div className="project-top">
+              <p className="project-kind" aria-hidden="true"><span>01</span></p>
               <h3 id="studio-platform-title">{t.work.studioPlatform.title}</h3>
               <p id="studio-platform-description" className="project-description">{t.work.studioPlatform.description}</p>
             </div>
@@ -105,7 +106,7 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
               <article className={`project-card project-${project.id}${index === 0 ? " project-featured" : ""}`} key={project.id}>
                 <div className="project-top">
                   <div>
-                    <p className="project-kind"><span aria-hidden="true">0{index + 1}</span>{t.work.team}</p>
+                    <p className="project-kind"><span aria-hidden="true">{String(index + 2).padStart(2, "0")}</span>{t.work.team}</p>
                     <h3><bdi lang="en">{project.name}</bdi><span className="project-subtitle">{content.title}</span></h3>
                     <p className="project-category">{content.category}</p>
                   </div>
