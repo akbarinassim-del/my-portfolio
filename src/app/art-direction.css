@@ -58,7 +58,6 @@
 .project-subtitle { display: block; font-size: 22px; line-height: 1.55; letter-spacing: -.5px; margin-top: 10px; }
 .project-card:not(.project-featured) .project-subtitle { font-size: 20px; }
 .project-kind { margin-bottom: 18px; align-items: center; }
-.project-kind>span { display: inline-block; color: #acbb9c; font-size: 28px; line-height: 1; letter-spacing: -1px; margin-inline-end: 8px; }
 .project-category { margin-top: 12px; }
 .project-image-link { border: 1px solid #4a5340; border-radius: 6px; overflow: visible; }
 .project-image { border-radius: 5px; aspect-ratio: 1672 / 941; }
@@ -87,17 +86,22 @@
 .project-card:not(.project-featured) .project-bottom { padding-top: 0; }
 .project-card:not(.project-featured) .case-link { margin-top: 21px; }
 
-/* Numbered service essays, not another set of feature cards. */
-.services-grid { display: block; }
-.service-card { display: grid; grid-template-columns: 80px 1fr 1.05fr; grid-template-rows: auto; grid-row: auto; column-gap: 30px; padding: 30px 0; background: transparent; border: 0; border-top: 1px solid var(--art-rule); border-radius: 0; box-shadow: none; }
-.service-card:hover { background: transparent; box-shadow: none; transform: none; }
-.service-card:nth-child(2) { width: 90%; margin-inline-start: 10%; }
-.service-card-top { grid-column: 1; grid-row: 1; display: block; margin: 0; }
-.service-icon { display: none; }
-.service-card-top .card-index { font-size: 35px; color: #9dac8d; letter-spacing: -1px; }
-.services-grid .service-card h3 { grid-column: 2; grid-row: 1; font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.3; max-width: 350px; }
-.service-card>p { grid-column: 3; grid-row: 1; margin: 0; line-height: 1.7; }
-.process-details { margin-top: 8px; }
+/* Service names and descriptions share the same columns across rows. */
+.service-card {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: baseline;
+  gap: 8px clamp(14px, 2.4vw, 32px);
+  padding-block: clamp(16px, 2vw, 26px);
+  border-block-start: 1px solid var(--art-rule);
+}
+.service-card h3 { font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 600; line-height: 1.35; }
+.service-card > p { max-inline-size: 60ch; color: var(--muted); font-size: var(--text-body); line-height: 1.7; }
+.process-details { margin-top: 0; }
+@media (max-width: 760px) {
+  .service-card { grid-template-columns: 1.5rem minmax(0, 1fr); }
+  .service-card > p { grid-column: 2; }
+}
 
 /* About and the expandable résumé sections. */
 #about { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); column-gap: 28px; row-gap: 30px; margin-top: 72px; padding-block: 44px; }
@@ -124,7 +128,14 @@
   font-weight: 650;
   letter-spacing: -.025em;
 }
-.section-number { color: #bed2a5; font-size: var(--text-secondary); font-weight: 500; letter-spacing: 0; }
+.portfolio-number {
+  color: #bed2a5;
+  font-size: .875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
 .resume-detail summary svg { flex: 0 0 auto; align-self: center; margin-inline-start: auto; color: var(--accent); }
 .resume-detail[open] summary svg { transform: rotate(180deg); }
 .resume-content { max-inline-size: 62rem; padding-block: 4px 26px; padding-inline-start: clamp(0px, 3vw, 52px); }
@@ -173,7 +184,19 @@
 .recommender-name { font-size: 19px; }
 
 /* An open editorial ending; contact stays legible and directly actionable. */
-.contact-section { margin-block: clamp(24px, 4vw, 48px) 28px; }
+.contact-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-inline-size: 60rem;
+  margin-block: clamp(24px, 4vw, 48px) 28px;
+  padding: clamp(16px, 2.7vw, 32px);
+  border: 1px solid #495a3e;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #20291b, #171b16 74%);
+}
 .contact-section h2 {
   display: flex;
   align-items: baseline;
@@ -183,23 +206,15 @@
   line-height: 1.3;
   letter-spacing: -.035em;
 }
-.contact-details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 clamp(20px, 3.5vw, 48px);
-  margin-block-start: 10px;
-  font-style: normal;
-}
-.contact-details a {
-  display: inline-flex;
-  align-items: center;
+.contact-trigger {
   gap: 8px;
   min-height: 44px;
-  max-inline-size: 100%;
-  font-size: var(--text-body);
-  overflow-wrap: anywhere;
+  padding: 8px 14px;
+  border-color: transparent;
+  background: var(--accent);
+  color: #1b2810;
 }
-.contact-details a:hover { color: var(--accent); }
+.contact-trigger:hover { background: #d5f6af; transform: none; }
 .footer { padding-block: 32px; }
 .footer-name { font-size: clamp(1.125rem, 1.5vw, 1.375rem); letter-spacing: -.025em; }
 
@@ -209,7 +224,6 @@
   .hero .portrait { margin-top: 60px; }
   .project-ecogold, .project-shipply { column-gap: 20px; }
   .project-subtitle { font-size: 20px; }
-  .service-card { grid-template-columns: 55px 1fr 1fr; column-gap: 23px; }
 }
 @media (max-width: 900px) {
   .shell { width: calc(100% - 48px); }
@@ -223,10 +237,6 @@
   .project-shipply .project-image-link { margin-top: 0; }
   .project-card:not(.project-featured) .project-bottom { padding-top: 24px; }
   .project-card:not(.project-featured) .case-link { margin-top: 0; }
-  .service-card { grid-template-columns: 50px 1fr; row-gap: 18px; }
-  .service-card:nth-child(2) { width: 95%; margin-inline-start: 5%; }
-  .services-grid .service-card h3 { grid-column: 2; grid-row: 1; }
-  .service-card>p { grid-column: 2; grid-row: 2; }
   #about { column-gap: 22px; }
   .about-lead { font-size: 26px; }
   .credentials-grid { gap: 24px; }
@@ -253,17 +263,12 @@
   .project-top, .project-card:not(.project-featured) .project-top { display: block; }
   .project-top .case-link { margin-top: 19px; }
   .project-bottom, .project-card:not(.project-featured) .project-bottom { padding-top: 22px; }
-  .project-kind>span { font-size: 23px; }
-  .service-card { grid-template-columns: 34px minmax(0,1fr); column-gap: 18px; padding-block: 25px; }
-  .service-card:nth-child(2) { width: 100%; margin-inline-start: 0; }
-  .service-card-top .card-index { font-size: 25px; }
   #about { display: block; padding-block: 32px; }
   .about-lead { font-size: 28px; margin-bottom: 24px; }
   .about-actions { margin-top: 26px; }
   .timeline-content h3 { font-size: 24px; }
   .resume-content { padding-inline-start: 0; }
   .credentials-grid { grid-template-columns: 1fr; gap: 30px; }
-  .contact-details { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 360px) {
   .hero-contact-links a { font-size: var(--text-secondary); }
@@ -324,7 +329,7 @@ html[lang="fa"] :is(.project-top h3, .timeline-content h3) {
   line-height: 1.45;
   letter-spacing: normal;
 }
-html[lang="fa"] .services-grid .service-card h3 { font-weight: 650; line-height: 1.45; }
+html[lang="fa"] .service-card h3 { font-weight: 650; line-height: 1.45; }
 html[lang="fa"] .credential-card h3 { font-weight: 650; line-height: 1.45; }
 html[lang="fa"] .project-top h3 bdi[lang="en"] { font-size: 1.1em; }
 html[lang="fa"] :is(.project-subtitle, .project-card:not(.project-featured) .project-subtitle) {

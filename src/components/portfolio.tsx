@@ -19,7 +19,7 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 function SectionHeading({ number, label, title, id }: { number: string; label: string; title: string; id: string }) {
   return (
     <div className="section-heading">
-      <p className="eyebrow"><span aria-hidden="true">{number}</span>{label}</p>
+      <p className="eyebrow"><span className="portfolio-number" aria-hidden="true">{number}</span>{label}</p>
       <h2 id={id}>{title}</h2>
     </div>
   );
@@ -33,7 +33,7 @@ function ResumeDetails({ id, number, title, children }: { id: string; number: st
       <details className="resume-detail">
         <summary>
           <h2 id={titleId}>
-            <span className="section-number" aria-hidden="true">{number}</span>
+            <span className="portfolio-number" aria-hidden="true">{number}</span>
             <span>{title}</span>
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="m6 9 6 6 6-6" />
@@ -43,14 +43,6 @@ function ResumeDetails({ id, number, title, children }: { id: string; number: st
         <div className="resume-content">{children}</div>
       </details>
     </section>
-  );
-}
-
-function ServiceIcon({ index }: { index: number }) {
-  return (
-    <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      {index === 0 ? <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" /> : index === 1 ? <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M3 9h18M9 9v12" /></> : <><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18m-13 4-2 2 2 2m8-4 2 2-2 2" /></>}
-    </svg>
   );
 }
 
@@ -134,7 +126,7 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
           <SectionHeading id="work-title" number="01" label={t.work.label} title={t.work.title} />
           <article id="studio-platform" className="project-card project-featured project-studio" aria-labelledby="studio-platform-title">
             <div className="project-top">
-              <p className="project-kind" aria-hidden="true"><span>01</span></p>
+              <p className="project-kind" aria-hidden="true"><span className="portfolio-number">01</span></p>
               <h3 id="studio-platform-title">{t.work.studioPlatform.title}</h3>
               <p id="studio-platform-description" className="project-description">{t.work.studioPlatform.description}</p>
               <p className="project-description project-role">
@@ -151,7 +143,7 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
               <article className={`project-card project-${project.id}${index === 0 ? " project-featured" : ""}`} key={project.id}>
                 <div className="project-top">
                   <div>
-                    <p className="project-kind"><span aria-hidden="true">{String(index + 2).padStart(2, "0")}</span>{t.work.team}</p>
+                    <p className="project-kind"><span className="portfolio-number" aria-hidden="true">{String(index + 2).padStart(2, "0")}</span>{t.work.team}</p>
                     <h3><bdi lang="en">{project.name}</bdi><span className="project-subtitle">{content.title}</span></h3>
                     <p className="project-category">{content.category}</p>
                   </div>
@@ -172,14 +164,14 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
           <SectionHeading id="services-title" number="02" label={t.services.label} title={t.services.title} />
           <div className="services-grid">{t.services.items.map((service, index) => (
             <article className="service-card" key={service.title}>
-              <div className="service-card-top"><span className="service-icon"><ServiceIcon index={index} /></span><span className="card-index" aria-hidden="true">0{index + 1}</span></div>
+              <span className="portfolio-number" aria-hidden="true">0{index + 1}</span>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
             </article>
           ))}</div>
           <details id="process" className="process-details">
             <summary>{t.process.label}<span aria-hidden="true">+</span></summary>
-            <ol className="process-grid">{t.process.items.map((step, index) => <li key={step.title}><span className="process-number" aria-hidden="true">0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol>
+            <ol className="process-grid">{t.process.items.map((step, index) => <li key={step.title}><span className="portfolio-number" aria-hidden="true">0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol>
           </details>
         </section>
 
@@ -226,12 +218,8 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
         </div>
 
         <section id="contact" className="contact-section shell" aria-labelledby="contact-title">
-          <h2 id="contact-title"><span className="section-number" aria-hidden="true">06</span>{t.navigation.contact}</h2>
-          <address className="contact-details">
-            <a href={`mailto:${site.contact.email}`}><span className="sr-only">{t.contactMenu.email} </span><bdi dir="ltr">{site.contact.email}</bdi></a>
-            <a href={site.contact.phoneHref}><span className="sr-only">{t.contactMenu.phone} </span><bdi dir="ltr">{site.contact.phone}</bdi></a>
-            <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">{t.linkedinLabel}<Arrow diagonal /><span className="sr-only"> — {t.externalNotice}</span></a>
-          </address>
+          <h2 id="contact-title"><span className="portfolio-number" aria-hidden="true">06</span>{t.navigation.contact}</h2>
+          <ContactMenu label={t.contactMe} labels={t.contactMenu} className="button contact-trigger" />
         </section>
 
 

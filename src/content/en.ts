@@ -13,6 +13,7 @@ export const en = {
     "contact": "Contact"
   },
   "talk": "Let's Talk",
+  "contactMe": "Contact me",
   "linkedinLabel": "LinkedIn",
   "contactMenu": {
     "title": "Get in touch",

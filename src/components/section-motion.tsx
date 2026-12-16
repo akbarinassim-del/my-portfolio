@@ -11,7 +11,6 @@ const targets = [
   ".timeline-entry",
   ".credential-card",
   "#contact > h2",
-  "#contact > .contact-details",
 ].join(", ");
 
 /** One-time compositor-only reveals. Content never depends on JS to become visible. */
