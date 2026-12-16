@@ -89,6 +89,17 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
           <div className="hero-bottom"><p>{t.hero.audience}</p><a href="#work">{t.hero.scroll}<span aria-hidden="true">↓</span></a></div>
         </section>
 
+        <figure className="shell recommendation-preview">
+          <blockquote><p>{t.recommendation.excerpt}</p></blockquote>
+          <figcaption>
+            <div>
+              <p className="recommender-name">{t.recommendation.name}</p>
+              <p className="recommender-role">{t.recommendation.role}</p>
+            </div>
+            <a className="text-link" href="#recommendation">{t.recommendation.readFull}<Arrow /></a>
+          </figcaption>
+        </figure>
+
         <section id="work" className="section shell work-section" aria-labelledby="work-title">
           <SectionHeading id="work-title" number="01" label={t.work.label} title={t.work.title} intro={t.work.intro} />
           <article id="studio-platform" className="project-card project-featured project-studio" aria-labelledby="studio-platform-title">

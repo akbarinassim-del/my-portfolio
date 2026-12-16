@@ -201,9 +201,11 @@ export const en = {
   "recommendation": {
     "label": "Professional recommendation",
     "title": "A perspective from the design community",
+    "excerpt": "Nasim isn't afraid to take on challenging projects. She has a strong ability to bring clarity and structure to complex problems.",
     "quote": "Nasim isn't afraid to take on challenging projects. She has a strong ability to bring clarity and structure to complex problems. She's responsible, brings great energy to her work, and would be a valuable addition to any team.",
     "name": "Hossein Rezaei",
     "role": "Founder of XGen · Design Director",
+    "readFull": "Read the full recommendation",
     "source": "View Original Recommendation"
   }
 };

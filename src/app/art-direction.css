@@ -131,6 +131,29 @@
 .credential-card+.credential-card { margin-top: 42px; border-inline-start-color: #49533f; }
 .credential-card h3 { margin-top: 18px; font-size: 24px; }
 #recommendation>.section-heading { max-width: 660px; margin-inline-start: 8.33%; }
+.recommendation-preview {
+  max-inline-size: 60rem;
+  margin-block-start: clamp(28px, 4vw, 52px);
+  border-inline-start: 2px solid #718756;
+  padding: 6px clamp(16px, 3vw, 32px);
+}
+.recommendation-preview blockquote {
+  max-inline-size: 58ch;
+  color: var(--foreground);
+  font-size: clamp(1.0625rem, 1.65vw, 1.375rem);
+  font-weight: 550;
+  line-height: 1.75;
+}
+.recommendation-preview figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-block-start: 16px;
+}
+.recommendation-preview .recommender-name { font-size: var(--text-body); }
+.recommendation-preview + .work-section { margin-block-start: clamp(56px, 6vw, 88px); }
 .recommendation-card { margin-inline-start: 8.33%; padding: 36px 40px; border: 1px solid #363a32; border-inline-start: 2px solid #717c64; border-radius: 14px; background: rgb(27 28 26 / .78); }
 .recommendation-card blockquote p { font-size: 26px; line-height: 1.75; letter-spacing: -.4px; max-width: 900px; }
 .recommendation-card figcaption { margin-top: 30px; padding-top: 26px; }
