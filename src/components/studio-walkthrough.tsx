@@ -11,15 +11,28 @@ export function StudioWalkthrough({ label, openVideo }: { label: string; openVid
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!video || reducedMotion.matches || !("IntersectionObserver" in window)) return;
 
+    let hasEnteredView = false;
+    let resumeOnReturn = false;
+
     const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        if (!video.paused) {
+          resumeOnReturn = true;
+          video.pause();
+        }
+        return;
+      }
+
       if (entry.intersectionRatio < 0.4) return;
-      observer.disconnect();
-      if (!reducedMotion.matches && video.paused && video.currentTime === 0) {
+      const shouldPlay = !hasEnteredView || resumeOnReturn;
+      hasEnteredView = true;
+      resumeOnReturn = false;
+      if (shouldPlay && !reducedMotion.matches && video.paused && !video.ended) {
         void video.play().catch(() => {
           // Native controls remain available if the browser blocks autoplay.
         });
       }
-    }, { threshold: 0.4 });
+    }, { threshold: [0, 0.4] });
     observer.observe(video);
     return () => observer.disconnect();
   }, []);
