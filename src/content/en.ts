@@ -64,11 +64,17 @@ export const en = {
   "work": {
     "label": "Selected work",
     "title": "Selected projects, real design challenges",
-    "intro": "Three collaborative design projects, each exploring a different everyday challenge.",
+    "intro": "Three collaborative design projects and a walkthrough of a photography studio’s client experience.",
     "team": "Collaborative team project",
     "shared": "Shared responsibilities across research, UX, UI, user flows, wireframing, and design systems. The work shown here was created together with a team.",
     "view": "View Case Study",
     "newTab": "opens on Behance in a new tab",
+    "hanasStudio": {
+      "title": "Photography Studio Client Portal",
+      "description": "The walkthrough follows a client from sign-in to exploring the gallery, selecting photos, and approving edits. It also shows how studio staff manage projects.",
+      "videoLabel": "Hanas Studio walkthrough",
+      "openVideo": "Open the walkthrough video"
+    },
     "projects": {
       "beatpass": {
         "title": "Music Ticketing Platform",

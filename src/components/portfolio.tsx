@@ -112,7 +112,33 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
                 </div>
               </article>
             );
-          })}</div>
+          })}
+            <article id="hanas-studio" className="project-card project-featured" aria-labelledby="hanas-studio-title">
+              <div className="project-top">
+                <h3 id="hanas-studio-title">
+                  <bdi lang="en">{site.hanasStudio.name}</bdi>
+                  <span className="project-subtitle">{t.work.hanasStudio.title}</span>
+                </h3>
+              </div>
+              <video
+                className="project-video"
+                aria-label={t.work.hanasStudio.videoLabel}
+                aria-describedby="hanas-studio-description"
+                poster={site.hanasStudio.poster}
+                width={site.hanasStudio.width}
+                height={site.hanasStudio.height}
+                controls
+                playsInline
+                preload="none"
+              >
+                <source src={site.hanasStudio.video} type="video/mp4" />
+                <a href={site.hanasStudio.video}>{t.work.hanasStudio.openVideo}</a>
+              </video>
+              <div className="project-bottom">
+                <p id="hanas-studio-description" className="project-description">{t.work.hanasStudio.description}</p>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section id="services" className="section shell" aria-labelledby="services-title">

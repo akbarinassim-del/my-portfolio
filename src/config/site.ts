@@ -13,6 +13,13 @@ export const site = {
     },
   },
   cv: "/Nasim-Akbari-CV.pdf",
+  hanasStudio: {
+    name: "Hanas Studio",
+    video: "/images/walkthrough-web.mp4",
+    poster: "/images/hanas-studio-poster.webp",
+    width: 1280,
+    height: 800,
+  },
   profile: "https://talents.xgen.design/#nasim-akbari",
   certificate: "https://xgen.design/certificate/XGA-UIHack-2-2025-C302-8319/",
   contact: {
