@@ -13,13 +13,6 @@ export const site = {
     },
   },
   cv: "/Nasim-Akbari-CV.pdf",
-  hanasStudio: {
-    name: "Hanas Studio",
-    video: "/images/walkthrough-web.mp4",
-    poster: "/images/hanas-studio-poster.webp",
-    width: 1280,
-    height: 800,
-  },
   profile: "https://talents.xgen.design/#nasim-akbari",
   certificate: "https://xgen.design/certificate/XGA-UIHack-2-2025-C302-8319/",
   contact: {
@@ -28,6 +21,13 @@ export const site = {
     phoneHref: "tel:+989189977130",
     linkedin: "https://www.linkedin.com/in/nasimakbari-uiux",
   },
+};
+
+export const studioPlatform = {
+  video: "/images/walkthrough-web.mp4",
+  poster: "/images/studio-platform-poster.webp",
+  width: 1280,
+  height: 800,
 };
 
 /** Paths verified against the uploaded originals in public/images. */

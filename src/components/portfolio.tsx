@@ -4,6 +4,7 @@ import { ContactMenu } from "./contact-menu";
 import { SectionMotion } from "./section-motion";
 import { MobileNavigation } from "./mobile-navigation";
 import { HeroPortrait } from "./hero-portrait";
+import { StudioWalkthrough } from "./studio-walkthrough";
 import { projects, site } from "@/config/site";
 import type { Dictionary } from "@/content/en";
 
@@ -90,6 +91,13 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
 
         <section id="work" className="section shell work-section" aria-labelledby="work-title">
           <SectionHeading id="work-title" number="01" label={t.work.label} title={t.work.title} intro={t.work.intro} />
+          <article id="studio-platform" className="project-card project-featured project-studio" aria-labelledby="studio-platform-title">
+            <div className="project-top">
+              <h3 id="studio-platform-title">{t.work.studioPlatform.title}</h3>
+              <p id="studio-platform-description" className="project-description">{t.work.studioPlatform.description}</p>
+            </div>
+            <StudioWalkthrough label={t.work.studioPlatform.videoLabel} openVideo={t.work.studioPlatform.openVideo} />
+          </article>
           <p className="collaboration-note">{t.work.shared}</p>
           <div className="projects-grid">{projects.map((project, index) => {
             const content = t.work.projects[project.id];
@@ -112,33 +120,7 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
                 </div>
               </article>
             );
-          })}
-            <article id="hanas-studio" className="project-card project-featured" aria-labelledby="hanas-studio-title">
-              <div className="project-top">
-                <h3 id="hanas-studio-title">
-                  <bdi lang="en">{site.hanasStudio.name}</bdi>
-                  <span className="project-subtitle">{t.work.hanasStudio.title}</span>
-                </h3>
-              </div>
-              <video
-                className="project-video"
-                aria-label={t.work.hanasStudio.videoLabel}
-                aria-describedby="hanas-studio-description"
-                poster={site.hanasStudio.poster}
-                width={site.hanasStudio.width}
-                height={site.hanasStudio.height}
-                controls
-                playsInline
-                preload="none"
-              >
-                <source src={site.hanasStudio.video} type="video/mp4" />
-                <a href={site.hanasStudio.video}>{t.work.hanasStudio.openVideo}</a>
-              </video>
-              <div className="project-bottom">
-                <p id="hanas-studio-description" className="project-description">{t.work.hanasStudio.description}</p>
-              </div>
-            </article>
-          </div>
+          })}</div>
         </section>
 
         <section id="services" className="section shell" aria-labelledby="services-title">

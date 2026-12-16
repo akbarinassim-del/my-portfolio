@@ -64,15 +64,15 @@ export const en = {
   "work": {
     "label": "Selected work",
     "title": "Selected projects, real design challenges",
-    "intro": "Three collaborative design projects and a walkthrough of a photography studio’s client experience.",
+    "intro": "A platform for photography studios and three collaborative design projects.",
     "team": "Collaborative team project",
-    "shared": "Shared responsibilities across research, UX, UI, user flows, wireframing, and design systems. The work shown here was created together with a team.",
+    "shared": "The three projects below were created with a team. We shared responsibilities across research, UX, UI, user flows, wireframing, and design systems.",
     "view": "View Case Study",
     "newTab": "opens on Behance in a new tab",
-    "hanasStudio": {
-      "title": "Photography Studio Client Portal",
-      "description": "The walkthrough follows a client from sign-in to exploring the gallery, selecting photos, and approving edits. It also shows how studio staff manage projects.",
-      "videoLabel": "Hanas Studio walkthrough",
+    "studioPlatform": {
+      "title": "Platform for Photography Studios",
+      "description": "Studios can manage projects and share galleries in one place. Clients can browse their galleries, select photos, and approve edits online.",
+      "videoLabel": "Photography studio platform walkthrough",
       "openVideo": "Open the walkthrough video"
     },
     "projects": {
