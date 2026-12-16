@@ -5,7 +5,7 @@ import { useEffect } from "react";
 const targets = [
   ".section-heading",
   ".about-lead",
-  ".about-copy",
+  ".about-lead",
   ".project-card",
   ".service-card",
   ".timeline-entry",
@@ -50,7 +50,7 @@ export function SectionMotion() {
           const direction = document.documentElement.dir === "rtl" ? 1 : -1;
           let from: Keyframe = { opacity: 0, transform: "translateY(14px)" };
           let duration = 560;
-          if (element.matches(".section-heading, .about-copy")) {
+          if (element.matches(".section-heading, .about-lead")) {
             from = { opacity: 0, transform: `translateX(${direction * 14}px)` };
             duration = 500;
           } else if (element.matches(".project-card")) {

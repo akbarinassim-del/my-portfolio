@@ -25,6 +25,27 @@ function SectionHeading({ number, label, title, id }: { number: string; label: s
   );
 }
 
+function ResumeDetails({ id, number, title, children }: { id: string; number: string; title: string; children: React.ReactNode }) {
+  const titleId = `${id}-title`;
+
+  return (
+    <section id={id} aria-labelledby={titleId}>
+      <details className="resume-detail">
+        <summary>
+          <h2 id={titleId}>
+            <span className="resume-number" aria-hidden="true">{number}</span>
+            <span>{title}</span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </h2>
+        </summary>
+        <div className="resume-content">{children}</div>
+      </details>
+    </section>
+  );
+}
+
 function ServiceIcon({ index }: { index: number }) {
   return (
     <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
@@ -157,49 +178,45 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
 
         <section id="about" className="section shell about-section" aria-labelledby="about-title">
           <SectionHeading id="about-title" number="03" label={t.about.label} title={t.about.title} />
-          <div className="about-grid">
-            <p className="about-lead">{t.about.lead}</p>
-            <p className="about-copy">{t.about.body}</p>
-          </div>
+          <p className="about-lead">{t.about.lead}</p>
           <div className="about-actions">
             <a className="button button-secondary" href={site.cv} download="Nasim-Akbari-CV.pdf">{t.download}<span aria-hidden="true">↓</span></a>
             <a className="text-link" href={site.profile} target="_blank" rel="noopener noreferrer">{t.about.profile}<Arrow diagonal /><span className="sr-only"> — {t.externalNotice}</span></a>
           </div>
         </section>
 
-        <section id="experience" className="section shell" aria-labelledby="experience-title">
-          <SectionHeading id="experience-title" number="04" label={t.experience.label} title={t.experience.title} />
-          <ol className="timeline">
-            {t.experience.items.map(job => (
-              <li className="timeline-entry" key={job.company}>
-                <p className="timeline-date">{job.date}</p>
-                <div className="timeline-content">
-                  <h3>{job.company}</h3>
-                  <p className="timeline-role">{job.role}</p>
-                  <p className="timeline-description">{job.description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <div className="shell resume-sections">
+          <ResumeDetails id="experience" number="04" title={t.experience.title}>
+            <ol className="timeline">
+              {t.experience.items.map(job => (
+                <li className="timeline-entry" key={job.company}>
+                  <p className="timeline-date">{job.date}</p>
+                  <div className="timeline-content">
+                    <h3>{job.company}</h3>
+                    <p className="timeline-role">{job.role}</p>
+                    <p className="timeline-description">{job.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </ResumeDetails>
 
-        <section id="education" className="section shell" aria-labelledby="education-title">
-          <SectionHeading id="education-title" number="05" label={t.education.label} title={t.education.title} />
-          <div className="credentials-grid">
-            <article className="credential-card">
-              <p className="eyebrow">{t.education.degreeLabel}</p>
-              <h3>{t.education.university}</h3>
-              <p className="credential-institution">{t.education.degree}</p>
-              <p className="timeline-date">{t.education.date}</p>
-            </article>
-            <article className="credential-card">
-              <p className="eyebrow">{t.education.certificateLabel}</p>
-              <h3>{t.education.certificate}</h3>
-              <p className="timeline-date">{t.education.certificateDate}</p>
-              <a className="case-link" href={site.certificate} target="_blank" rel="noopener noreferrer">{t.education.view}<Arrow diagonal /><span className="sr-only"> — {t.externalNotice}</span></a>
-            </article>
-          </div>
-        </section>
+          <ResumeDetails id="education" number="05" title={t.education.title}>
+            <div className="credentials-grid">
+              <article className="credential-card">
+                <h3>{t.education.university}</h3>
+                <p className="credential-institution">{t.education.degree}</p>
+                <p className="timeline-date">{t.education.date}</p>
+              </article>
+              <article className="credential-card">
+                <h3>{t.education.academy}</h3>
+                <p className="credential-institution">{t.education.certificate}</p>
+                <p className="timeline-date">{t.education.certificateDate}</p>
+                <a className="case-link" href={site.certificate} target="_blank" rel="noopener noreferrer">{t.education.view}<Arrow diagonal /><span className="sr-only"> — {t.externalNotice}</span></a>
+              </article>
+            </div>
+          </ResumeDetails>
+        </div>
 
         <section id="contact" className="contact-section shell" aria-labelledby="contact-title">
           <p className="eyebrow"><span aria-hidden="true">06</span>{t.contact.label}</p>

@@ -11,7 +11,7 @@
 
 /* Wider image-led compositions, with bounded and comfortably spaced reading columns. */
 .hero-description, .project-description, .service-card>p,
-.process-grid p, .about-copy, .timeline-description, .credential-institution,
+.process-grid p, .timeline-description, .credential-institution,
 .contact-description { line-height: 1.7; }
 .project-description, .timeline-description, .contact-description { max-width: var(--reading-width); }
 
@@ -100,31 +100,49 @@
 .service-card>p { grid-column: 3; grid-row: 1; margin: 0; line-height: 1.7; }
 .process-details { margin-top: 8px; }
 
-/* About is right-weighted prose; career is a compact margin-led list. */
+/* About and the expandable résumé sections. */
 #about { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); column-gap: 28px; row-gap: 30px; margin-top: 72px; padding-block: 44px; }
 .about-section>.section-heading { grid-column: 1 / 5; grid-row: 1 / 3; }
 .about-section .section-heading h2 { font-size: 35px; }
-.about-grid { display: contents; }
 .about-lead { grid-column: 6 / -1; grid-row: 1; font-size: 32px; line-height: 1.6; letter-spacing: -.8px; }
-.about-copy { grid-column: 6 / -1; grid-row: 2; max-width: var(--reading-width); }
-.about-actions { grid-column: 6 / -1; grid-row: 3; margin-top: 0; }
-#experience { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 36px; }
-#experience>.section-heading { grid-column: 1 / 5; margin: 0; }
-#experience .section-heading h2 { font-size: 35px; }
-.timeline { grid-column: 6 / -1; padding-inline-start: 12px; }
+.about-actions { grid-column: 6 / -1; grid-row: 2; margin-top: 0; }
+.resume-sections { margin-block-start: clamp(20px, 4vw, 48px); border-block-end: 1px solid var(--art-rule); }
+.resume-detail { border-block-start: 1px solid var(--art-rule); }
+.resume-detail summary {
+  display: block;
+  padding-block: clamp(14px, 2vw, 20px);
+  list-style: none;
+  cursor: pointer;
+}
+.resume-detail summary::-webkit-details-marker { display: none; }
+.resume-detail h2 {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 2.5vw, 28px);
+  max-width: none;
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+.resume-number { color: #bed2a5; font-size: var(--text-secondary); font-weight: 500; letter-spacing: 0; }
+.resume-detail summary svg { flex: 0 0 auto; align-self: center; margin-inline-start: auto; color: var(--accent); }
+.resume-detail[open] summary svg { transform: rotate(180deg); }
+.resume-content { max-inline-size: 62rem; padding-block: 4px 26px; padding-inline-start: clamp(0px, 3vw, 52px); }
+.resume-sections + #contact { margin-block-start: clamp(36px, 6vw, 72px); }
+.timeline { padding-inline-start: 12px; }
 .timeline-entry { grid-template-columns: 1fr; gap: 16px; padding: 28px 0 28px 0; padding-inline-start: 24px; }
 .timeline-entry:first-child { padding-top: 0; }
 .timeline-entry:first-child:before { top: 9px; }
 .timeline-date { color: #d4dfc9; }
 .timeline-content h3 { font-size: 24px; letter-spacing: -.7px; }
 .timeline-role { margin-top: 9px; color: #acc596; }
-#education { padding-inline-start: 12%; }
-#education .section-heading { max-width: 680px; }
 .credentials-grid { grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: start; }
 .credential-card { padding: 8px 0; padding-inline-start: 22px; border: 0; border-inline-start: 1px solid #687b54; border-radius: 0; background: transparent; box-shadow: none; }
 .credential-card:hover { box-shadow: none; }
-.credential-card+.credential-card { margin-top: 42px; border-inline-start-color: #49533f; }
-.credential-card h3 { margin-top: 18px; font-size: 24px; }
+.credential-card + .credential-card { border-inline-start-color: #49533f; }
+.credential-card h3 { margin-top: 0; font-size: clamp(1.375rem, 2vw, 1.75rem); }
 .recommendation-preview {
   max-inline-size: 60rem;
   margin-block-start: clamp(28px, 4vw, 52px);
@@ -200,10 +218,9 @@
   .service-card:nth-child(2) { width: 95%; margin-inline-start: 5%; }
   .services-grid .service-card h3 { grid-column: 2; grid-row: 1; }
   .service-card>p { grid-column: 2; grid-row: 2; }
-  #about, #experience { column-gap: 22px; }
-  .about-section .section-heading h2, #experience .section-heading h2 { font-size: 30px; }
+  #about { column-gap: 22px; }
+  .about-section .section-heading h2 { font-size: 30px; }
   .about-lead { font-size: 26px; }
-  #education { padding-inline-start: 6%; }
   .credentials-grid { gap: 24px; }
   #contact { grid-template-columns: minmax(0,1fr); row-gap: 18px; }
   #contact>.eyebrow, #contact>h2, #contact>.contact-description, #contact>.contact-details { grid-column: 1; grid-row: auto; }
@@ -241,16 +258,12 @@
   .service-card:nth-child(2) { width: 100%; margin-inline-start: 0; }
   .service-card-top .card-index { font-size: 25px; }
   .services-grid .service-card h3 { font-size: 27px; }
-  #about, #experience { display: block; }
-  #about { padding-block: 32px; }
-  .about-grid { display: block; }
+  #about { display: block; padding-block: 32px; }
   .about-lead { font-size: 28px; margin-bottom: 24px; }
   .about-actions { margin-top: 26px; }
-  #experience>.section-heading { margin-bottom: 30px; }
   .timeline-content h3 { font-size: 24px; }
-  #education { padding-inline-start: 0; }
+  .resume-content { padding-inline-start: 0; }
   .credentials-grid { grid-template-columns: 1fr; gap: 30px; }
-  .credential-card+.credential-card { margin-top: 0; }
   #contact { margin-top: 72px; padding: 30px 0 34px; }
   #contact>.contact-details { grid-template-columns: minmax(0,1fr); gap: 20px; }
   .contact-section h2 { font-size: 36px; line-height: 1.3; letter-spacing: -1px; }
@@ -303,25 +316,26 @@ html[lang="fa"] :is(.hero-tagline, .hero-mobile-intro strong) {
   text-wrap: balance;
 }
 html[lang="fa"] :is(.hero-description, .hero-mobile-intro, .project-description,
-  .service-card > p, .process-grid p, .about-copy, .timeline-description,
+  .service-card > p, .process-grid p, .timeline-description,
   .credential-institution, .contact-description) {
   font-weight: 400;
   line-height: 1.9;
   text-wrap: pretty;
 }
-html[lang="fa"] :is(.section-heading h2, #about .section-heading h2, #experience .section-heading h2, .contact-section h2) {
+html[lang="fa"] :is(.section-heading h2, #about .section-heading h2, .resume-detail h2, .contact-section h2) {
   font-size: var(--fa-section-title);
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: normal;
 }
 html[lang="fa"] :is(.project-top h3, .services-grid .service-card h3,
-  .timeline-content h3, .credential-card h3) {
+  .timeline-content h3) {
   font-size: var(--fa-item-title);
   font-weight: 650;
   line-height: 1.45;
   letter-spacing: normal;
 }
+html[lang="fa"] .credential-card h3 { font-weight: 650; line-height: 1.45; }
 html[lang="fa"] .project-top h3 bdi[lang="en"] { font-size: 1.2em; }
 html[lang="fa"] :is(.project-subtitle, .project-card:not(.project-featured) .project-subtitle) {
   font-size: var(--text-body);

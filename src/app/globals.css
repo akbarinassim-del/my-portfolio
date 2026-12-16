@@ -125,9 +125,7 @@ h3 { font-size: 22px; font-weight: 550; letter-spacing: -.5px; line-height: 1.5;
 .process-grid h3 { font-size: 16px; font-weight: 550; margin: 16px 0 10px; }
 .process-grid p { font-size: var(--text-body); line-height: 1.9; color: var(--muted); }
 
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
 .about-lead { font-size: 27px; letter-spacing: -.7px; line-height: 1.65; color: #e3e7db; }
-.about-copy { color: var(--muted); font-size: var(--text-body); line-height: 2; }
 .about-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 28px; margin-top: 30px; }
 .text-link { display: inline-flex; align-items: center; gap: 15px; font-size: var(--text-secondary); color: #dae2cf; padding-block: 8px; }
 .text-link:hover { color: var(--accent); }
@@ -162,7 +160,7 @@ html[lang="fa"] h1, html[lang="fa"] h2, html[lang="fa"] h3, html[lang="fa"] h4, 
 html[lang="fa"] h1 { font-size: clamp(38px, 4.2vw, 59px); line-height: 1.5; }
 html[lang="fa"] h2 { line-height: 1.65; }
 html[lang="fa"] .project-subtitle { line-height: 1.8; }
-html[lang="fa"] .hero-description, html[lang="fa"] .about-copy { line-height: 2; }
+html[lang="fa"] .hero-description { line-height: 2; }
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 1050px) {
@@ -177,7 +175,6 @@ html[lang="fa"] .hero-description, html[lang="fa"] .about-copy { line-height: 2;
   .project-top h3 { font-size: 28px; }
   .project-subtitle { font-size: 18px; }
   .service-card { padding: var(--space-card); }
-  .about-grid { gap: 40px; }
   .timeline-entry { grid-template-columns: 210px minmax(0,1fr); gap: 25px; }
 }
 @media (max-width: 900px) {
@@ -242,9 +239,7 @@ html[lang="fa"] .hero-description, html[lang="fa"] .about-copy { line-height: 2;
   .service-card>p { margin-bottom: 23px;  font-size: var(--text-body); }
   .process-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
   .process-grid p { font-size: var(--text-body); }
-  .about-grid { grid-template-columns: 1fr; gap: 25px; }
   .about-lead { font-size: 24px; letter-spacing: -.5px; }
-  .about-copy { font-size: var(--text-body); }
   .about-actions { gap: 20px; }
   .timeline-entry { grid-template-columns: 1fr; gap: 17px; padding-block: 26px; }
   .timeline-content h3 { font-size: 21px; }

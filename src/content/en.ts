@@ -116,9 +116,8 @@ export const en = {
   },
   "about": {
     "label": "A little about me",
-    "title": "From redesigning enterprise systems to building web products",
-    "lead": "I redesigned enterprise interfaces at Rayvarz and worked on warehouse and HSE workflows at Saniyeh Company.",
-    "body": "I designed and built a platform for photography studios independently, from the user flows and interfaces for staff and clients to the working web app.",
+    "title": "How I approach design",
+    "lead": "Working on enterprise software taught me to understand how people do their jobs before I design an interface. I take the same approach when designing and building web products.",
     "profile": "View My XGen Profile"
   },
   "contact": {
@@ -134,32 +133,29 @@ export const en = {
   "download": "Download CV",
   "externalNotice": "opens in a new tab",
   "experience": {
-    "label": "Professional experience",
-    "title": "Design grounded in real workflows",
+    "title": "Professional experience",
     "items": [
       {
         "company": "Saniyeh Company, Foolad Mobarakeh Esfahan",
         "role": "UI/UX Designer",
         "date": "February 2024 – August 2024",
-        "description": "Redesigned warehouse and HSE workflows to improve usability."
+        "description": "Redesigned warehouse and health, safety, and environment (HSE) workflows."
       },
       {
         "company": "Rayvarz Company",
         "role": "UI/UX Designer",
         "date": "March 2022 – October 2023",
-        "description": "Redesigned enterprise system interfaces to streamline workflows and improve usability."
+        "description": "Redesigned enterprise software interfaces to simplify everyday workflows."
       }
     ]
   },
   "education": {
-    "label": "Education & certification",
-    "title": "A foundation for thoughtful design",
+    "title": "Education & certification",
     "degree": "Bachelor of Science in Information Technology Engineering",
     "university": "Kermanshah University of Technology",
     "date": "September 2011 – August 2015",
-    "degreeLabel": "Education",
-    "certificateLabel": "Certification",
-    "certificate": "XGen Academy — UI Design",
+    "academy": "XGen Academy",
+    "certificate": "UI Design Certificate",
     "certificateDate": "April 2025 – September 2025",
     "view": "View Certificate"
   },
