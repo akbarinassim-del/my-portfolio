@@ -96,6 +96,10 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
               <p className="project-kind" aria-hidden="true"><span>01</span></p>
               <h3 id="studio-platform-title">{t.work.studioPlatform.title}</h3>
               <p id="studio-platform-description" className="project-description">{t.work.studioPlatform.description}</p>
+              <p className="project-description project-role">
+                <strong>{t.work.studioPlatform.roleTitle}</strong>{" "}
+                {t.work.studioPlatform.roleDescription}
+              </p>
             </div>
             <StudioWalkthrough label={t.work.studioPlatform.videoLabel} openVideo={t.work.studioPlatform.openVideo} />
           </article>

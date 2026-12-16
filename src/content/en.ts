@@ -73,6 +73,8 @@ export const en = {
     "studioPlatform": {
       "title": "Platform for Photography Studios",
       "description": "Studios can manage projects and share galleries in one place. Clients can browse their galleries, select photos, and approve edits online.",
+      "roleTitle": "End-to-end product design and development",
+      "roleDescription": "I designed and built the platform independently, from the user flows and interfaces for studio teams and clients to the working web app.",
       "videoLabel": "Photography studio platform walkthrough",
       "openVideo": "Open the walkthrough video"
     },
