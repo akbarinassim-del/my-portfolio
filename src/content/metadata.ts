@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
+import { en } from "./en";
+import { fa } from "./fa";
 
 export function portfolioMetadata(locale: "en" | "fa"): Metadata {
-  const title = `${site.name} | ${site.professionalTitle}`;
+  const copy = locale === "fa" ? fa : en;
+  const title = `${copy.name} | ${copy.hero.professionalTitle}`;
   const description = locale === "fa"
-    ? "نمونه‌کارهای نسیم اکبری در طراحی محصول، رابط و تجربه کاربری و ساخت وب‌سایت با کمک هوش مصنوعی، برای مشتریان ایرانی و بین‌المللی."
-    : "Nasim Akbari — Product Designer & AI-Powered Web Creator. Explore collaborative UX/UI case studies, product design, and AI-assisted websites for Iranian and international clients.";
+    ? "نمونه‌کارهای نسیم اکبری در طراحی محصول، بازطراحی رابط و تجربهٔ کاربری و ساخت وب‌سایت و وب‌اپلیکیشن."
+    : "Nasim Akbari’s portfolio of product design, UI/UX redesign, and website and web app development.";
   return {
     metadataBase: new URL(site.url),
     title,

@@ -1,7 +1,7 @@
 /** Verified identity, assets, and contact details supplied by Nasim Akbari. */
 export const site = {
   name: "Nasim Akbari",
-  professionalTitle: "Product Designer & AI-Powered Web Creator",
+  professionalTitle: "Product Designer & Web App Builder",
   url: "https://nasim-akbari.vercel.app",
   portrait: {
     src: "/images/prof.png", width: 1086, height: 1448,

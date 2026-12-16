@@ -36,38 +36,32 @@ export const en = {
     "contact": "Start a Project",
     "audience": "Design for Iranian & international clients",
     "portrait": "Portrait of Nasim Akbari",
-    "caption": "A human perspective. A thoughtful digital experience.",
     "scroll": "Discover the work",
     "disciplines": "PRODUCT DESIGN / UI·UX / AI-ASSISTED WEB"
   },
   "services": {
     "label": "How I can help",
-    "title": "Your idea. A thoughtful way forward",
-    "intro": "From the first question to a considered interface, I help shape digital experiences around the people who use them.",
+    "title": "Product design and development",
     "items": [
       {
-        "title": "Product Design",
-        "description": "Bring clarity to an idea. Connect user needs and business goals through research, product thinking, and coherent user journeys.",
-        "details": "Product thinking · Research · User flows"
+        "title": "Product Design from Scratch",
+        "description": "I use user needs and business goals to turn an idea into user flows, wireframes, and a usable interface."
       },
       {
-        "title": "UI/UX Design",
-        "description": "Make every interaction feel considered. Turn complex tasks into clear flows, wireframes, and intuitive visual interfaces.",
-        "details": "Wireframing · UI design · Design systems"
+        "title": "UI/UX Redesign",
+        "description": "I review your existing product and redesign the flows and interfaces that make tasks harder for users."
       },
       {
-        "title": "AI-Assisted Website Creation",
-        "description": "Bring a design to the web with AI-assisted tools, thoughtful structure, responsive layouts, and careful attention to the details.",
-        "details": "Design-led creation · Responsive websites"
+        "title": "Website & Web App Development",
+        "description": "I turn designs into responsive, working websites and web apps, using AI-assisted tools where they help."
       }
     ]
   },
   "work": {
     "label": "Selected work",
     "title": "Selected projects, real design challenges",
-    "intro": "A platform for photography studios and three collaborative design projects.",
     "team": "Collaborative team project",
-    "shared": "The three projects below were created with a team. We shared responsibilities across research, UX, UI, user flows, wireframing, and design systems.",
+    "shared": "I worked with a team on research and UI/UX design for the three projects below.",
     "view": "View Case Study",
     "newTab": "opens on Behance in a new tab",
     "studioPlatform": {
@@ -81,7 +75,7 @@ export const en = {
     "projects": {
       "beatpass": {
         "title": "Music Ticketing Platform",
-        "description": "A user-centered ticketing platform designed to simplify discovering concerts and music events, selecting seats, and purchasing tickets through a clear and intuitive experience.",
+        "description": "A platform for finding concerts, choosing seats, and buying tickets.",
         "alt": "BeatPass music ticketing case study cover with a concert-booking website displayed on a laptop",
         "category": "Product Design · UX/UI · Web Platform",
         "tags": [
@@ -94,7 +88,7 @@ export const en = {
       },
       "ecogold": {
         "title": "Smart Investment Web App",
-        "description": "A digital gold investment experience designed to make buying, selling, and managing gold assets more intuitive and accessible.",
+        "description": "A web app for buying, selling, and managing gold investments.",
         "alt": "EcoGold investment web app case study cover showing a gold trading interface",
         "category": "Product Design · UX/UI · Fintech",
         "tags": [
@@ -108,7 +102,7 @@ export const en = {
       },
       "shipply": {
         "title": "Cargo Delivery App",
-        "description": "A cargo delivery application designed to simplify shipment booking, pricing transparency, and delivery tracking.",
+        "description": "An app for booking shipments, checking prices, and tracking deliveries.",
         "alt": "Shipply cargo delivery case study cover showing delivery vehicle options in a mobile app",
         "category": "Product Design · UX/UI · Logistics",
         "tags": [
@@ -124,53 +118,48 @@ export const en = {
     }
   },
   "process": {
-    "label": "The design process",
-    "title": "Clarity at every step",
-    "intro": "A flexible, collaborative approach that keeps your goals and your users in focus.",
+    "label": "Design and development process",
     "items": [
       {
         "title": "Discover",
-        "description": "Understand your goals, ask the right questions, and explore the needs of the people you want to reach."
+        "description": "I examine user needs, business goals, and the current state of the product."
       },
       {
         "title": "Define",
-        "description": "Connect the research to a clear direction, map the journey, and establish what matters most."
+        "description": "I define the problem, map the main user journeys, and set priorities."
       },
       {
         "title": "Design",
-        "description": "Explore flows and wireframes, develop the visual language, and refine the experience together."
+        "description": "I design and refine user flows, wireframes, and the visual interface."
       },
       {
-        "title": "Bring to life",
-        "description": "Prepare a clear design handoff or use AI-assisted web creation to bring the agreed direction to the screen."
+        "title": "Build or hand off",
+        "description": "Depending on the project, I prepare the design for development or build the web version myself."
       }
     ]
   },
   "about": {
     "label": "A little about me",
-    "title": "Design with intention. Create with curiosity",
-    "lead": "I’m Nasim, a Product Designer & AI-Powered Web Creator. I care about making digital experiences clear, useful, and human.",
-    "body": "My background includes redesigning enterprise interfaces at Rayvarz and warehouse and HSE workflows at Saniyeh Company, Foolad Mobarakeh Esfahan. That work informs how I approach complex problems: listen, understand the context, and create a clear structure.",
-    "closing": "I bring UX research, human-centered design, UI design, and design systems into a collaborative process. Alongside product design, I use AI-assisted website creation to bring ideas to the web with care, clarity, and attention to detail.",
+    "title": "From redesigning enterprise systems to building web products",
+    "lead": "I redesigned enterprise interfaces at Rayvarz and worked on warehouse and HSE workflows at Saniyeh Company.",
+    "body": "I designed and built a platform for photography studios independently, from the user flows and interfaces for staff and clients to the working web app.",
     "profile": "View My XGen Profile"
   },
   "contact": {
     "label": "Get in touch",
     "title": "Let's work together",
-    "description": "Have a project in mind? Let's turn it into a thoughtful digital experience.",
+    "description": "Get in touch to design or build a new product, or to redesign an existing one.",
     "email": "Let's Work Together",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
     "linkedin": "Connect on LinkedIn"
   },
-  "footer": "Thoughtfully designed. Made to connect.",
   "top": "Back to top",
   "download": "Download CV",
   "externalNotice": "opens in a new tab",
   "experience": {
     "label": "Professional experience",
     "title": "Design grounded in real workflows",
-    "intro": "Experience shaping enterprise interfaces and everyday operational tools.",
     "items": [
       {
         "company": "Saniyeh Company, Foolad Mobarakeh Esfahan",

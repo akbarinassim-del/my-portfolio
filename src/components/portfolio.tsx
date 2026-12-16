@@ -16,12 +16,11 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   );
 }
 
-function SectionHeading({ number, label, title, intro, id }: { number: string; label: string; title: string; intro?: string; id: string }) {
+function SectionHeading({ number, label, title, id }: { number: string; label: string; title: string; id: string }) {
   return (
     <div className="section-heading">
       <p className="eyebrow"><span aria-hidden="true">{number}</span>{label}</p>
       <h2 id={id}>{title}</h2>
-      {intro && <p className="section-intro">{intro}</p>}
     </div>
   );
 }
@@ -70,7 +69,6 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
             </div>
             <figure className="portrait">
               <HeroPortrait label={t.hero.portrait} playLabel={t.hero.animatePortrait} reverseLabel={t.hero.reversePortrait} />
-              <figcaption>{t.hero.caption}</figcaption>
             </figure>
             <div className="hero-story">
               <p className="hero-tagline">{t.hero.headline}</p>
@@ -101,7 +99,7 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
         </figure>
 
         <section id="work" className="section shell work-section" aria-labelledby="work-title">
-          <SectionHeading id="work-title" number="01" label={t.work.label} title={t.work.title} intro={t.work.intro} />
+          <SectionHeading id="work-title" number="01" label={t.work.label} title={t.work.title} />
           <article id="studio-platform" className="project-card project-featured project-studio" aria-labelledby="studio-platform-title">
             <div className="project-top">
               <p className="project-kind" aria-hidden="true"><span>01</span></p>
@@ -140,24 +138,26 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
         </section>
 
         <section id="services" className="section shell" aria-labelledby="services-title">
-          <SectionHeading id="services-title" number="02" label={t.services.label} title={t.services.title} intro={t.services.intro} />
+          <SectionHeading id="services-title" number="02" label={t.services.label} title={t.services.title} />
           <div className="services-grid">{t.services.items.map((service, index) => (
             <article className="service-card" key={service.title}>
               <div className="service-card-top"><span className="service-icon"><ServiceIcon index={index} /></span><span className="card-index" aria-hidden="true">0{index + 1}</span></div>
-              <h3>{service.title}</h3><p>{service.description}</p><div className="service-details">{service.details}</div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
             </article>
           ))}</div>
           <details id="process" className="process-details">
             <summary>{t.process.label}<span aria-hidden="true">+</span></summary>
-            <div className="process-content"><h3>{t.process.title}</h3><p className="section-intro">{t.process.intro}</p>
-              <ol className="process-grid">{t.process.items.map((step, index) => <li key={step.title}><span className="process-number" aria-hidden="true">0{index + 1}</span><h4>{step.title}</h4><p>{step.description}</p></li>)}</ol>
-            </div>
+            <ol className="process-grid">{t.process.items.map((step, index) => <li key={step.title}><span className="process-number" aria-hidden="true">0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol>
           </details>
         </section>
 
         <section id="about" className="section shell about-section" aria-labelledby="about-title">
           <SectionHeading id="about-title" number="03" label={t.about.label} title={t.about.title} />
-          <div className="about-grid"><p className="about-lead">{t.about.lead}</p><div className="about-copy"><p>{t.about.body}</p><p>{t.about.closing}</p></div></div>
+          <div className="about-grid">
+            <p className="about-lead">{t.about.lead}</p>
+            <p className="about-copy">{t.about.body}</p>
+          </div>
           <div className="about-actions">
             <a className="button button-secondary" href={site.cv} download="Nasim-Akbari-CV.pdf">{t.download}<span aria-hidden="true">↓</span></a>
             <a className="text-link" href={site.profile} target="_blank" rel="noopener noreferrer">{t.about.profile}<Arrow diagonal /><span className="sr-only"> — {t.externalNotice}</span></a>
@@ -165,7 +165,7 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
         </section>
 
         <section id="experience" className="section shell" aria-labelledby="experience-title">
-          <SectionHeading id="experience-title" number="04" label={t.experience.label} title={t.experience.title} intro={t.experience.intro} />
+          <SectionHeading id="experience-title" number="04" label={t.experience.label} title={t.experience.title} />
           <ol className="timeline">
             {t.experience.items.map(job => (
               <li className="timeline-entry" key={job.company}>
@@ -222,7 +222,7 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
 
 
       </main>
-      <footer className="shell footer"><div><span className="footer-name">{t.name}</span><p>{t.footer}</p></div><p className="copyright">© {new Date().getFullYear()} <bdi>{site.name}</bdi></p><a href="#main">{t.top}<span aria-hidden="true">↑</span></a></footer>
+      <footer className="shell footer"><span className="footer-name">{t.name}</span><p className="copyright">© {new Date().getFullYear()} <bdi>{site.name}</bdi></p><a href="#main">{t.top}<span aria-hidden="true">↑</span></a></footer>
     </>
   );
 }
