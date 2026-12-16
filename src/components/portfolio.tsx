@@ -73,8 +73,15 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
               <span aria-hidden="true">/</span>
               <Link href="/fa" hrefLang="fa" lang="fa" aria-current={locale === "fa" ? "page" : undefined} aria-label="فارسی">FA</Link>
             </nav>
-            <a className="header-cv" href={site.cv} download="Nasim-Akbari-CV.pdf">{t.download}<span aria-hidden="true">↓</span></a>
-            <ContactMenu label={t.talk} labels={t.contactMenu} className="nav-contact" />
+            <div className="header-cta-group">
+              <a className="header-cv" href={site.cv} download="Nasim-Akbari-CV.pdf">
+                {t.download}
+                <svg className="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 5v13m-5-5 5 5 5-5" />
+                </svg>
+              </a>
+              <ContactMenu label={t.talk} labels={t.contactMenu} className="nav-contact" />
+            </div>
             <MobileNavigation label={t.menu} items={navigation} navigationLabel={locale === "en" ? "Mobile navigation" : "پیمایش موبایل"} />
           </div>
         </div>
