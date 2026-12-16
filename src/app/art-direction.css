@@ -66,7 +66,7 @@
 .project-image-link { border: 1px solid #4a5340; border-radius: 6px; overflow: visible; }
 .project-image { border-radius: 5px; aspect-ratio: 1672 / 941; }
 .project-image-link:hover { transform: translateY(-4px); box-shadow: 0 14px 35px #0004; }
-.project-bottom { grid-template-columns: 1.2fr 1fr; gap: 45px; padding-top: 25px; }
+.project-bottom { padding-top: 25px; }
 .project-featured .project-bottom { padding-inline-start: 8.33%; }
 .project-featured { background: transparent; border: 0; }
 .project-featured .project-top { align-items: end; padding-inline-start: 8.33%; }
@@ -85,10 +85,8 @@
 .project-shipply .project-image-link { grid-column: 1 / 8; grid-row: 1 / 3; align-self: start; margin-top: 45px; }
 .project-shipply .project-top { grid-column: 9 / -1; grid-row: 1; margin-bottom: 0; }
 .project-shipply .project-bottom { grid-column: 9 / -1; grid-row: 2; }
-.project-card:not(.project-featured) .project-bottom { display: block; padding-top: 0; }
+.project-card:not(.project-featured) .project-bottom { padding-top: 0; }
 .project-card:not(.project-featured) .case-link { margin-top: 21px; }
-.project-card:not(.project-featured) .tags { margin-top: 24px; }
-.tags li { border-radius: 3px; color: #c6d1ba; }
 
 /* Numbered service essays, not another set of feature cards. */
 .services-grid { display: block; }
@@ -127,7 +125,6 @@
 .credential-card:hover { box-shadow: none; }
 .credential-card+.credential-card { margin-top: 42px; border-inline-start-color: #49533f; }
 .credential-card h3 { margin-top: 18px; font-size: 24px; }
-#recommendation>.section-heading { max-width: 660px; margin-inline-start: 8.33%; }
 .recommendation-preview {
   max-inline-size: 60rem;
   margin-block-start: clamp(28px, 4vw, 52px);
@@ -135,6 +132,7 @@
   padding: 6px clamp(16px, 3vw, 32px);
 }
 .recommendation-preview blockquote {
+  margin: 0;
   max-inline-size: 58ch;
   color: var(--foreground);
   font-size: clamp(1.0625rem, 1.65vw, 1.375rem);
@@ -144,16 +142,19 @@
 .recommendation-preview figcaption {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px 20px;
   margin-block-start: 16px;
 }
 .recommendation-preview .recommender-name { font-size: var(--text-body); }
+.recommendation-more summary { cursor: pointer; list-style: none; }
+.recommendation-more summary::-webkit-details-marker { display: none; }
+.recommendation-more summary > span { color: var(--accent); }
+.recommendation-more[open] { flex-basis: 100%; }
+.recommendation-more[open] summary > span { transform: rotate(45deg); }
+.recommendation-more blockquote { margin-block: 8px; color: var(--muted); font-size: var(--text-body); font-weight: 400; }
 .recommendation-preview + .work-section { margin-block-start: clamp(56px, 6vw, 88px); }
-.recommendation-card { margin-inline-start: 8.33%; padding: 36px 40px; border: 1px solid #363a32; border-inline-start: 2px solid #717c64; border-radius: 14px; background: rgb(27 28 26 / .78); }
-.recommendation-card blockquote p { font-size: 26px; line-height: 1.75; letter-spacing: -.4px; max-width: 900px; }
-.recommendation-card figcaption { margin-top: 30px; padding-top: 26px; }
 .recommender-name { font-size: 19px; }
 
 /* An open editorial ending; contact stays legible and directly actionable. */
@@ -179,7 +180,6 @@
   .project-subtitle { font-size: 20px; }
   .service-card { grid-template-columns: 55px 1fr 1fr; column-gap: 23px; }
   .services-grid .service-card h3 { font-size: 26px; }
-  .recommendation-card { padding: 34px; }
 }
 @media (max-width: 900px) {
   .shell { width: calc(100% - 48px); }
@@ -194,9 +194,8 @@
   .project-ecogold, .project-shipply { display: block; width: 100%; margin-inline-start: 0; }
   .project-card:not(.project-featured) .project-top { display: flex; flex-direction: row; flex-wrap: wrap; align-items: end; margin-bottom: 24px; gap: 20px; }
   .project-shipply .project-image-link { margin-top: 0; }
-  .project-card:not(.project-featured) .project-bottom { display: grid; grid-template-columns: 1fr 1fr; padding-top: 24px; }
+  .project-card:not(.project-featured) .project-bottom { padding-top: 24px; }
   .project-card:not(.project-featured) .case-link { margin-top: 0; }
-  .project-card:not(.project-featured) .tags { margin-top: 0; }
   .service-card { grid-template-columns: 50px 1fr; row-gap: 18px; }
   .service-card:nth-child(2) { width: 95%; margin-inline-start: 5%; }
   .services-grid .service-card h3 { grid-column: 2; grid-row: 1; }
@@ -206,7 +205,6 @@
   .about-lead { font-size: 26px; }
   #education { padding-inline-start: 6%; }
   .credentials-grid { gap: 24px; }
-  .recommendation-card blockquote p { font-size: 24px; }
   #contact { grid-template-columns: minmax(0,1fr); row-gap: 18px; }
   #contact>.eyebrow, #contact>h2, #contact>.contact-description, #contact>.contact-details { grid-column: 1; grid-row: auto; }
   #contact>.contact-details { margin-top: 12px; }
@@ -237,8 +235,7 @@
   .project-subtitle, .project-card:not(.project-featured) .project-subtitle { font-size: 20px; }
   .project-top, .project-card:not(.project-featured) .project-top { display: block; }
   .project-top .case-link { margin-top: 19px; }
-  .project-bottom, .project-card:not(.project-featured) .project-bottom { display: block; padding-top: 22px; }
-  .project-card .tags { margin-top: 20px; }
+  .project-bottom, .project-card:not(.project-featured) .project-bottom { padding-top: 22px; }
   .project-kind>span { font-size: 23px; }
   .service-card { grid-template-columns: 34px minmax(0,1fr); column-gap: 18px; padding-block: 25px; }
   .service-card:nth-child(2) { width: 100%; margin-inline-start: 0; }
@@ -254,9 +251,6 @@
   #education { padding-inline-start: 0; }
   .credentials-grid { grid-template-columns: 1fr; gap: 30px; }
   .credential-card+.credential-card { margin-top: 0; }
-  #recommendation>.section-heading { margin-inline-start: 0; }
-  .recommendation-card { margin-inline-start: 0; padding: 26px 22px; }
-  .recommendation-card blockquote p { font-size: 22px; line-height: 1.85; }
   #contact { margin-top: 72px; padding: 30px 0 34px; }
   #contact>.contact-details { grid-template-columns: minmax(0,1fr); gap: 20px; }
   .contact-section h2 { font-size: 36px; line-height: 1.3; letter-spacing: -1px; }
@@ -276,7 +270,6 @@
   .header-inner { height: auto; }
 }
 @media (max-width: 600px) {
-  .project-card:not(.project-featured) .tags { margin-top: 20px; }
   .project-card:not(.project-featured) .case-link { margin-top: 19px; }
 }
 
@@ -336,7 +329,7 @@ html[lang="fa"] :is(.project-subtitle, .project-card:not(.project-featured) .pro
   line-height: 1.65;
   letter-spacing: normal;
 }
-html[lang="fa"] :is(.about-lead, .recommendation-card blockquote p) {
+html[lang="fa"] .about-lead {
   font-size: var(--fa-lead);
   font-weight: 500;
   line-height: 1.8;

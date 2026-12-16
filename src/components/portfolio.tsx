@@ -87,14 +87,18 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
           <div className="hero-bottom"><p>{t.hero.audience}</p><a href="#work">{t.hero.scroll}<span aria-hidden="true">↓</span></a></div>
         </section>
 
-        <figure className="shell recommendation-preview">
+        <figure id="recommendation" className="shell recommendation-preview" aria-label={t.navigation.recommendation}>
           <blockquote><p>{t.recommendation.excerpt}</p></blockquote>
           <figcaption>
             <div>
               <p className="recommender-name">{t.recommendation.name}</p>
               <p className="recommender-role">{t.recommendation.role}</p>
             </div>
-            <a className="text-link" href="#recommendation">{t.recommendation.readFull}<Arrow /></a>
+            <details className="recommendation-more">
+              <summary className="text-link">{t.recommendation.readRest}<span aria-hidden="true">+</span></summary>
+              <blockquote><p>{t.recommendation.remainder}</p></blockquote>
+              <a className="text-link" href={site.profile} target="_blank" rel="noopener noreferrer">{t.recommendation.source}<Arrow diagonal /><span className="sr-only"> — {t.externalNotice}</span></a>
+            </details>
           </figcaption>
         </figure>
 
@@ -130,7 +134,6 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
                 </a>
                 <div className="project-bottom">
                   <p className="project-description">{content.description}</p>
-                  <ul className="tags" aria-label={locale === "en" ? "Shared design contributions" : "مشارکت‌های مشترک در طراحی"}>{content.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
                 </div>
               </article>
             );
@@ -198,19 +201,8 @@ export function Portfolio({ locale, copy: t }: { locale: "en" | "fa"; copy: Dict
           </div>
         </section>
 
-        <section id="recommendation" className="section shell" aria-labelledby="recommendation-title">
-          <SectionHeading id="recommendation-title" number="06" label={t.recommendation.label} title={t.recommendation.title} />
-          <figure className="recommendation-card">
-            <blockquote><p>{t.recommendation.quote}</p></blockquote>
-            <figcaption>
-              <div><p className="recommendation-affiliation" lang="en">XGen</p><p className="recommender-name">{t.recommendation.name}</p><p className="recommender-role">{t.recommendation.role}</p></div>
-              <a className="case-link" href={site.profile} target="_blank" rel="noopener noreferrer">{t.recommendation.source}<Arrow diagonal /><span className="sr-only"> — {t.externalNotice}</span></a>
-            </figcaption>
-          </figure>
-        </section>
-
         <section id="contact" className="contact-section shell" aria-labelledby="contact-title">
-          <p className="eyebrow"><span aria-hidden="true">07</span>{t.contact.label}</p>
+          <p className="eyebrow"><span aria-hidden="true">06</span>{t.contact.label}</p>
           <h2 id="contact-title">{t.contact.title}</h2>
           <p className="contact-description">{t.contact.description}</p>
           <address className="contact-details">

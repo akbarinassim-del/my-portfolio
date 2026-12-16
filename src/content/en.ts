@@ -77,43 +77,19 @@ export const en = {
         "title": "Music Ticketing Platform",
         "description": "A platform for finding concerts, choosing seats, and buying tickets.",
         "alt": "BeatPass music ticketing case study cover with a concert-booking website displayed on a laptop",
-        "category": "Product Design · UX/UI · Web Platform",
-        "tags": [
-          "User Research",
-          "UX Design",
-          "User Flows",
-          "UI Design",
-          "Design System"
-        ]
+        "category": "Product Design · UX/UI · Web Platform"
       },
       "ecogold": {
         "title": "Smart Investment Web App",
         "description": "A web app for buying, selling, and managing gold investments.",
         "alt": "EcoGold investment web app case study cover showing a gold trading interface",
-        "category": "Product Design · UX/UI · Fintech",
-        "tags": [
-          "User Research",
-          "Competitor Analysis",
-          "User Flows",
-          "Wireframing",
-          "UI Design",
-          "Design System"
-        ]
+        "category": "Product Design · UX/UI · Fintech"
       },
       "shipply": {
         "title": "Cargo Delivery App",
         "description": "An app for booking shipments, checking prices, and tracking deliveries.",
         "alt": "Shipply cargo delivery case study cover showing delivery vehicle options in a mobile app",
-        "category": "Product Design · UX/UI · Logistics",
-        "tags": [
-          "User Research",
-          "Competitor Analysis",
-          "Persona Design",
-          "User Journey",
-          "Wireframing",
-          "UI Design",
-          "Design System"
-        ]
+        "category": "Product Design · UX/UI · Logistics"
       }
     }
   },
@@ -188,13 +164,11 @@ export const en = {
     "view": "View Certificate"
   },
   "recommendation": {
-    "label": "Professional recommendation",
-    "title": "A perspective from the design community",
     "excerpt": "Nasim isn't afraid to take on challenging projects. She has a strong ability to bring clarity and structure to complex problems.",
-    "quote": "Nasim isn't afraid to take on challenging projects. She has a strong ability to bring clarity and structure to complex problems. She's responsible, brings great energy to her work, and would be a valuable addition to any team.",
+    "remainder": "She's responsible, brings great energy to her work, and would be a valuable addition to any team.",
     "name": "Hossein Rezaei",
     "role": "Founder of XGen · Design Director",
-    "readFull": "Read the full recommendation",
+    "readRest": "Read the rest of the recommendation",
     "source": "View Original Recommendation"
   }
 };

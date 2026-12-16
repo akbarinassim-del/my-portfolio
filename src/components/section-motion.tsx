@@ -10,7 +10,6 @@ const targets = [
   ".service-card",
   ".timeline-entry",
   ".credential-card",
-  ".recommendation-card",
   "#contact > h2",
   "#contact > .contact-description",
   "#contact > .contact-details",
@@ -60,9 +59,6 @@ export function SectionMotion() {
           } else if (element.matches(".service-card, .timeline-entry")) {
             from = { opacity: 0, transform: `translateX(${direction * 18}px)` };
             duration = 540;
-          } else if (element.matches(".recommendation-card")) {
-            from = { opacity: 0 };
-            duration = 650;
           } else if (element.matches("#contact > h2")) {
             from = { opacity: 0, transform: "translateY(12px)" };
             duration = 620;
