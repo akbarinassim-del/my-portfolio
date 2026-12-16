@@ -52,44 +52,6 @@
 /* Curated work: dominant cover, text-integrated second piece, reversed third piece. */
 #work { border-top: 0; padding-top: 0; }
 .work-section>.section-heading { max-width: 800px; margin-inline-start: 8.33%; }
-.work-preview {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: clamp(20px, 4vw, 48px);
-  max-inline-size: 60rem;
-}
-.work-preview .section-heading { margin: 0; }
-.work-preview .eyebrow { margin-block-end: 10px; }
-.work-preview .section-heading h2 {
-  margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-}
-.work-preview .button { margin-block-start: 20px; }
-.work-preview-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid #718756;
-  border-radius: 6px;
-}
-.work-route { padding-block-end: clamp(56px, 8vw, 112px); }
-.work-route .work-section { margin-block-start: clamp(36px, 6vw, 88px); }
-.work-route .section-heading h1 {
-  margin: 0;
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  line-height: 1.16;
-  letter-spacing: -.045em;
-}
-html[lang="fa"] .work-route .section-heading h1 {
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: normal;
-}
-@media (max-width: 700px) {
-  .work-preview { grid-template-columns: minmax(0, 1fr); }
-}
 .collaboration-note { margin-inline-start: 8.33%; max-width: 700px; }
 .projects-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 96px; margin-top: 48px; }
 .project-card { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; transition: none; }
@@ -97,7 +59,7 @@ html[lang="fa"] .work-route .section-heading h1 {
 .project-card .project-top { min-width: 0; }
 .project-card:not(.project-featured) .project-top { min-height: 0; display: block; }
 .project-top { margin-bottom: 25px; }
-.project-top h2 { margin: 0; font-size: 52px; line-height: 1.1; font-weight: 500; letter-spacing: -2.5px; text-wrap: wrap; }
+.project-top h3 { font-size: 52px; line-height: 1.1; font-weight: 500; letter-spacing: -2.5px; }
 .project-subtitle { display: block; font-size: 22px; line-height: 1.55; letter-spacing: -.5px; margin-top: 10px; }
 .project-card:not(.project-featured) .project-subtitle { font-size: 20px; }
 .project-kind { margin-bottom: 18px; align-items: center; }
@@ -113,7 +75,7 @@ html[lang="fa"] .work-route .section-heading h1 {
 .project-featured .project-image-link { border-color: #718756; }
 .project-studio { width: 100%; max-width: 60rem; margin-inline: auto; margin-block-end: clamp(40px, 6vw, 88px); }
 .project-studio .project-top { display: block; padding-inline-start: 0; }
-.project-studio .project-top h2 { font-size: clamp(29px, 3.5vw, 46px); letter-spacing: -.035em; }
+.project-studio .project-top h3 { font-size: clamp(29px, 3.5vw, 46px); letter-spacing: -.035em; }
 .project-studio .project-description { margin-top: 12px; }
 .project-role strong { display: block; color: var(--foreground); font-weight: 650; }
 .project-video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border: 1px solid #718756; border-radius: 6px; background: #151a13; }
@@ -216,7 +178,7 @@ html[lang="fa"] .work-route .section-heading h1 {
   .hero-story { grid-column: 2 / 9; }
   .hero .portrait { margin-top: 60px; }
   .project-ecogold, .project-shipply { column-gap: 20px; }
-  .project-top h2 { font-size: 43px; }
+  .project-top h3 { font-size: 43px; }
   .project-subtitle { font-size: 20px; }
   .service-card { grid-template-columns: 55px 1fr 1fr; column-gap: 23px; }
   .services-grid .service-card h3 { font-size: 26px; }
@@ -276,7 +238,7 @@ html[lang="fa"] .work-route .section-heading h1 {
   .work-section>.section-heading, .collaboration-note { margin-inline-start: 0; }
   .projects-grid { gap: 58px; margin-top: 35px; }
   .project-featured .project-top, .project-featured .project-bottom { padding-inline-start: 0; }
-  .project-top h2 { font-size: 42px; }
+  .project-top h3 { font-size: 42px; }
   .project-subtitle, .project-card:not(.project-featured) .project-subtitle { font-size: 20px; }
   .project-top, .project-card:not(.project-featured) .project-top { display: block; }
   .project-top .case-link { margin-top: 19px; }
@@ -368,14 +330,14 @@ html[lang="fa"] :is(.section-heading h2, #about .section-heading h2, #experience
   line-height: 1.4;
   letter-spacing: normal;
 }
-html[lang="fa"] :is(.project-top h2, .services-grid .service-card h3, .process-content h3,
+html[lang="fa"] :is(.project-top h3, .services-grid .service-card h3, .process-content h3,
   .timeline-content h3, .credential-card h3) {
   font-size: var(--fa-item-title);
   font-weight: 650;
   line-height: 1.45;
   letter-spacing: normal;
 }
-html[lang="fa"] .project-top h2 bdi[lang="en"] { font-size: 1.2em; }
+html[lang="fa"] .project-top h3 bdi[lang="en"] { font-size: 1.2em; }
 html[lang="fa"] :is(.project-subtitle, .project-card:not(.project-featured) .project-subtitle) {
   font-size: var(--text-body);
   font-weight: 500;

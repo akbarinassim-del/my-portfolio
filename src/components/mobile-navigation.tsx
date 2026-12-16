@@ -1,13 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 
-export function MobileNavigation({ label, items, navigationLabel, currentHref }: {
+export function MobileNavigation({ label, items, navigationLabel }: {
   label: string;
   items: [string, string][];
   navigationLabel: string;
-  currentHref?: string;
 }) {
   const menu = useRef<HTMLDetailsElement>(null);
 
@@ -20,10 +18,10 @@ export function MobileNavigation({ label, items, navigationLabel, currentHref }:
     }}>
       <summary><span className="sr-only">{label}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 8h16M4 16h16" /></svg></summary>
       <nav aria-label={navigationLabel}>
-        {items.map(([href, text]) => (
-          <Link key={href} href={href} aria-current={href === currentHref ? "page" : undefined} onClick={() => {
+        {items.map(([id, text]) => (
+          <a key={id} href={`#${id}`} onClick={() => {
             if (menu.current) menu.current.open = false;
-          }}>{text}</Link>
+          }}>{text}</a>
         ))}
       </nav>
     </details>
